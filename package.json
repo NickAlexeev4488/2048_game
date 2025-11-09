@@ -1,0 +1,24 @@
+{
+  "name": "2048_game",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview --port 4173"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/NickAlexeev4488/2048_game.git"
+  },
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/NickAlexeev4488/2048_game/issues"
+  },
+  "homepage": "https://github.com/NickAlexeev4488/2048_game#readme",
+  "dependencies": {
+    "vite": "^7.2.2"
+  }
+}
