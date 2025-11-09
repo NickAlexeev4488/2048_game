@@ -24,10 +24,10 @@ let menu = document.createElement('div')
 menu.classList.add('menu')
 let menuItem2048 = document.createElement('div')
 menuItem2048.textContent = 'Игра'
-menuItem2048.classList.add('menuItem')
+menuItem2048.classList.add('menuItem', 'orange')
 let menuItemLeader = document.createElement('div')
 menuItemLeader.textContent = 'Лидеры'
-menuItemLeader.classList.add('menuItem')
+menuItemLeader.classList.add('menuItem', 'beige')
 
 
 // Добавляем дочерние теги header
