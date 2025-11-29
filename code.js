@@ -5,6 +5,10 @@ import Game from "./src/Game"
 
 let body = document.body
 
+let startX = 0
+let startY = 0
+let swipeThreshold = 30
+
 // Шапка
 let header = document.createElement('header')
 header.classList.add('headerBlock')
@@ -43,6 +47,42 @@ let startGame = () => {
   board.removeChild(startButton)
   board.classList.add('boardGame')
   let game = new Game(4, board, scoreDiv)
+  window.addEventListener('keydown', e => {
+    if (e.key === 'ArrowLeft') game.move('left')
+    if (e.key === 'ArrowRight') game.move('right')
+    if (e.key === 'ArrowUp') game.move('up')
+    if (e.key === 'ArrowDown') game.move('down')
+  })
+
+  refreshButton.addEventListener('click', () => {
+    game.reset()
+  })
+
+  undoButton.addEventListener('click', () => {
+    game.undo()
+  })
+
+  board.addEventListener('touchstart', e => {
+    const touch = e.touches[0]
+    startX = touch.clientX
+    startY = touch.clientY
+  })
+  
+  board.addEventListener('touchend', e => {
+    const touch = e.changedTouches[0]
+    const dx = touch.clientX - startX
+    const dy = touch.clientY - startY
+  
+    if (Math.abs(dx) < swipeThreshold && Math.abs(dy) < swipeThreshold) return
+  
+    if (Math.abs(dx) > Math.abs(dy)) {
+      if (dx > 0) game.move('right')
+      else game.move('left')
+    } else {
+      if (dy > 0) game.move('down')
+      else game.move('up')
+    }
+  })
 }
 
 let startButton = Button('Играть', 'orange', startGame)

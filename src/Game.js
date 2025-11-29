@@ -8,6 +8,7 @@ export default class Game {
     this.cells = Array(size * size).fill(0)
     this.score = 0
     this.lastState = null
+    this.isAnimating = false
     this.initBoardDom()
     this.addRandomTile(true)
     this.render()
@@ -35,6 +36,10 @@ export default class Game {
     this.scoreEl.textContent = String(this.score)
   }
 
+  index(row, col) {
+    return row * this.size + col
+  }
+
   addRandomTile(first = false) {
     const empty = []
     for (let i = 0; i < this.cells.length; i++) {
@@ -50,6 +55,131 @@ export default class Game {
       const value = Math.random() < 0.6 ? 2 : 4
       this.cells[idx] = value
     }
+  }
+
+  reset() {
+    this.cells = Array(this.size * this.size).fill(0)
+    this.score = 0
+    this.lastState = null
+    this.addRandomTile()
+    this.addRandomTile()
+    this.render()
+  }
+
+  
+  undo() {
+    if (!this.lastState) return
+    this.cells = [...this.lastState.cells]
+    this.score = this.lastState.score
+    this.lastState = null
+    this.render()
+  }
+
+  move(direction) {
+    if (this.isAnimating) return
+    const beforeCells = [...this.cells]
+    const beforeScore = this.score
+    let moved = false
+    switch (direction) {
+      case "left":
+        moved = this.moveLine('row', false)
+        break
+      case "right":
+        moved = this.moveLine('row', true)
+        break
+      case "up":
+        moved = this.moveLine('col', false)
+        break
+      case "down":
+        moved = this.moveLine('col', true)
+        break
+      default:
+        return
+    }
+
+    this.isAnimating = true
+    this.saveLastState(beforeCells, beforeScore)
+    this.render()
+  
+    setTimeout(() => {
+      this.addRandomTile()
+      this.render()
+      this.isAnimating = false
+    }, 300)
+  }
+
+  saveLastState(snapshotCells, snapshotScore) {
+    this.lastState = {
+      cells: [...snapshotCells],
+      score: snapshotScore
+    }
+  }
+
+  compressAndMerge(line) {
+    let current = line.filter(v => v !== 0)
+  
+    while (true) {
+      let changed = false
+      const next = []
+  
+      let i = 0
+      while (i < current.length) {
+        if (i + 1 < current.length && current[i] === current[i + 1]) {
+          const merged = current[i] * 2
+          this.score += merged
+          next.push(merged)
+          changed = true
+          i += 2
+        } else {
+          next.push(current[i])
+          i += 1
+        }
+      }
+  
+      current = next
+      if (!changed) break
+    }
+  
+    while (current.length < this.size) {
+      current.push(0)
+    }
+  
+    return current
+  }  
+
+  moveLine(type, reverse = false) {
+    let moved = false
+  
+    for (let i = 0; i < this.size; i++) {
+      let line = []
+  
+      for (let j = 0; j < this.size; j++) {
+        line.push(
+          type === 'row'
+            ? this.cells[this.index(i, j)]
+            : this.cells[this.index(j, i)]
+        )
+      }
+  
+      if (reverse) line.reverse()
+  
+      const newLine = this.compressAndMerge(line)
+  
+      if (reverse) newLine.reverse()
+  
+      for (let j = 0; j < this.size; j++) {
+        const index = type === 'row'
+          ? this.index(i, j)
+          : this.index(j, i)
+  
+        if (this.cells[index] !== newLine[j]) {
+          this.cells[index] = newLine[j]
+          moved = true
+        }
+      }
+    }
+  
+    return moved
   }
 
 }

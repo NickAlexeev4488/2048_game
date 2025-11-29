@@ -1,7 +1,11 @@
 :root{
   --beige: #ECDAC3;
+  --extra-beige: #eacea9;
   --dark-beige: #e3b373;
-  --red: #ed4f37;
+  --orange: #ed9e37;
+  --extra-orange: #ed9237;
+  --dark-orange: #ed7d37;
+  --red: #ed5837;
   --gray: #aa9d90;
   --dark-gray: #554e4c;
 }
@@ -9,6 +13,11 @@
 *{
   margin: 0;
   padding: 0;
+}
+
+button:focus{
+  outline: none;
+  box-shadow: none;
 }
 
 .beige{
@@ -28,7 +37,7 @@
 }
 
 .red{
-  color: #ed4f37;
+  color: #ed5837;
 }
 
 .btn{
@@ -129,6 +138,7 @@
   align-items: center;
   font-size: 32px;
   color: var(--dark-gray);
+  user-select: none;
 }
 
 .cell-2{
@@ -136,5 +146,45 @@
 }
 
 .cell-4{
+  background-color: var(--extra-beige);
+}
+
+.cell-8{
+  background-color: var(--dark-beige);
+}
+
+.cell-16{
+  background-color: var(--orange);
+}
+
+.cell-32{
+  background-color: var(--extra-orange);
+}
+
+.cell-64{
+  background-color: var(--dark-orange);
+}
+
+.cell-128{
+  background-color: var(--red);
+}
+
+.cell-256{
+  background-color: var(--dark-beige);
+}
+
+.cell-512{
+  background-color: var(--dark-beige);
+}
+
+.cell-1024{
+  background-color: var(--dark-beige);
+}
+
+.cell-2048{
+  background-color: var(--dark-beige);
+}
+
+.cell-4096{
   background-color: var(--dark-beige);
 }
