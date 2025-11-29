@@ -31,16 +31,23 @@ let main = document.createElement('section')
 main.classList.add('main')
 
 // Составляющие основной части (игра)
+let gameContainer = document.createElement('div')
+gameContainer.classList.add('gameCont')
 let buttonContainer = document.createElement('div')
 buttonContainer.classList.add('btnCont')
 let scoreDiv = document.createElement('div')
+scoreDiv.classList.add('scoreDiv')
 scoreDiv.textContent = '0'
 let refreshButton = Button('Заново', 'red')
 let undoButton = Button('Назад', 'red')
 let board = document.createElement('div')
-board.classList.add('board')
+board.classList.add('board', 'boardBegin')
+
+let startButton = Button('Играть', 'orange')
 
 buttonContainer.append(refreshButton, undoButton)
-main.append(buttonContainer, board)
+gameContainer.append(scoreDiv, buttonContainer)
+board.append(startButton)
+main.append(gameContainer, board)
 
 body.append(header, main)

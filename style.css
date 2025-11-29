@@ -1,3 +1,10 @@
+:root{
+  --beige: #ECDAC3;
+  --red: #ed4f37;
+  --gray: #888;
+  --dark-gray: #554e4c;
+}
+
 *{
   margin: 0;
   padding: 0;
@@ -34,7 +41,7 @@
 
 .headerBlock{
   height: 56px;
-  background-color: #554e4c;
+  background-color: var(--dark-gray);
   display: grid;
   grid-template-columns: 1fr 1fr 1fr;
 }
@@ -55,5 +62,49 @@
   width: 100%;
   justify-content: center;
   align-items: center;
-  gap: 20px;
+  gap: 24px;
+}
+
+.main{
+  display: flex;
+  width: 100%;
+  height: calc(100vh - 56px);
+  background-color: var(--beige);
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 40px;
+}
+
+.gameCont{
+  display: flex;
+  width: 60vmin;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.scoreDiv{
+  padding: 8px 16px;
+  font-size: 32px;
+  background-color: var(--red);
+  color: var(--beige);
+  border-radius: 2px;
+}
+
+.btnCont{
+  display: flex;
+  gap: 24px;
+}
+
+.board{
+  width: 60vmin;
+  height: 60vmin;
+  border-radius: 4px;
+  background-color: var(--dark-gray);
+}
+
+.boardBegin{
+  display: flex;
+  justify-content: center;
+  align-items: center;
 }
