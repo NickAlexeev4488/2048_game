@@ -20,11 +20,27 @@ menu.classList.add('menu')
 let menuItem2048 = Button('Игра', 'orange')
 let menuItemLeader = Button('Лидеры', 'beige')
 
-
 // Добавляем дочерние теги header
 logo.append(logo1, logo2, logo3, logo4)
 menu.append(menuItem2048, menuItemLeader)
 header.append(logo)
 header.append(menu)
 
-body.append(header)
+// Основная часть (игра)
+let main = document.createElement('section')
+main.classList.add('main')
+
+// Составляющие основной части (игра)
+let buttonContainer = document.createElement('div')
+buttonContainer.classList.add('btnCont')
+let scoreDiv = document.createElement('div')
+scoreDiv.textContent = '0'
+let refreshButton = Button('Заново', 'red')
+let undoButton = Button('Назад', 'red')
+let board = document.createElement('div')
+board.classList.add('board')
+
+buttonContainer.append(refreshButton, undoButton)
+main.append(buttonContainer, board)
+
+body.append(header, main)
