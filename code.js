@@ -1,3 +1,6 @@
+import { Button } from "./src/Button"
+import { createLogoEl } from "./src/LogoEl"
+
 let body = document.body
 
 // Шапка
@@ -7,27 +10,15 @@ header.classList.add('headerBlock')
 // Составляющие шапки
 let logo = document.createElement('div')
 logo.classList.add('logo')
-let logo1 = document.createElement('span')
-logo1.textContent = '2'
-logo1.classList.add('beige')
-let logo2 = document.createElement('span')
-logo2.textContent = '0'
-logo2.classList.add('gray')
-let logo3 = document.createElement('span')
-logo3.textContent = '4'
-logo3.classList.add('darkBeige')
-let logo4 = document.createElement('span')
-logo4.textContent = '8'
-logo.classList.add('orange')
+let logo1 = createLogoEl('2', 'beige')
+let logo2 = createLogoEl('0', 'gray')
+let logo3 = createLogoEl('4', 'darkBeige')
+let logo4 = createLogoEl('8', 'orange')
 
 let menu = document.createElement('div')
 menu.classList.add('menu')
-let menuItem2048 = document.createElement('div')
-menuItem2048.textContent = 'Игра'
-menuItem2048.classList.add('menuItem', 'orange')
-let menuItemLeader = document.createElement('div')
-menuItemLeader.textContent = 'Лидеры'
-menuItemLeader.classList.add('menuItem', 'beige')
+let menuItem2048 = Button('Игра', 'orange')
+let menuItemLeader = Button('Лидеры', 'beige')
 
 
 // Добавляем дочерние теги header
