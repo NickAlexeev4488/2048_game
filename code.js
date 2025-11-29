@@ -1,6 +1,7 @@
 import { Button } from "./src/Button"
 import { createLogoEl } from "./src/LogoEl"
 import { createDivEl } from "./src/divEl"
+import Game from "./src/Game"
 
 let body = document.body
 
@@ -37,7 +38,14 @@ let refreshButton = Button('Заново', 'red')
 let undoButton = Button('Назад', 'red')
 let board = createDivEl(['board', 'boardBegin'])
 
-let startButton = Button('Играть', 'orange')
+let startGame = () => {
+  board.classList.remove('boardBegin')
+  board.removeChild(startButton)
+  board.classList.add('boardGame')
+  let game = new Game(4, board, scoreDiv)
+}
+
+let startButton = Button('Играть', 'orange', startGame)
 
 buttonContainer.append(refreshButton, undoButton)
 gameContainer.append(scoreDiv, buttonContainer)

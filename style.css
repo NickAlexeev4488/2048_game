@@ -1,7 +1,8 @@
 :root{
   --beige: #ECDAC3;
+  --dark-beige: #e3b373;
   --red: #ed4f37;
-  --gray: #888;
+  --gray: #aa9d90;
   --dark-gray: #554e4c;
 }
 
@@ -15,7 +16,7 @@
 }
 
 .gray{
-  color: #888;
+  color: #aa9d90;
 }
 
 .darkBeige{
@@ -101,10 +102,39 @@
   height: 60vmin;
   border-radius: 4px;
   background-color: var(--dark-gray);
+  padding: 0.5%;
 }
 
 .boardBegin{
   display: flex;
   justify-content: center;
   align-items: center;
+}
+
+.boardGame{
+  display: grid;
+  grid-template-columns: 25% 25% 25% 25%;
+  grid-template-rows: 25% 25% 25% 25%;
+  justify-items: center;
+  align-items: center;
+}
+
+.cell{
+  width: 90%;
+  height: 90%;
+  background-color: var(--gray);
+  border-radius: 4px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 32px;
+  color: var(--dark-gray);
+}
+
+.cell-2{
+  background-color: var(--beige);
+}
+
+.cell-4{
+  background-color: var(--dark-beige);
 }
