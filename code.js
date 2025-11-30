@@ -1,7 +1,7 @@
-import { Button } from "./src/Button"
-import { createLogoEl } from "./src/LogoEl"
-import { createDivEl } from "./src/divEl"
-import Game from "./src/Game"
+import { Button } from "./src/Button.js"
+import { createLogoEl } from "./src/LogoEl.js"
+import { createDivEl } from "./src/divEl.js"
+import Game from "./src/Game.js"
 
 let body = document.body
 

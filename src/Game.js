@@ -1,4 +1,4 @@
-import { createDivEl } from "./divEl"
+import { createDivEl } from "./divEl.js"
 
 export default class Game {
   constructor(size, boardEl, scoreEl, endGameContainer) {
