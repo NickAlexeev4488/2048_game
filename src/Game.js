@@ -1,19 +1,18 @@
 import { createDivEl } from "./divEl"
 
 export default class Game {
-  constructor(size, boardEl, scoreEl) {
+  constructor(size, boardEl, scoreEl, endGameContainer) {
     this.size = size
     this.boardEl = boardEl
     this.scoreEl = scoreEl
+    this.endGameContainer = endGameContainer
     this.cells = Array(size * size).fill(0)
     this.score = 0
     this.lastState = null
+    this.isGameOver = false
     this.isAnimating = false
     this.mergedIndices = new Set()
     this.spawnedIndices = new Set()
-    this.initBoardDom()
-    this.addRandomTile(true)
-    this.render()
   }
 
   initBoardDom() {
@@ -24,11 +23,13 @@ export default class Game {
         this.boardEl.append(cell)
       }
     }
+    this.addRandomTile(true)
+    this.render()
   }
 
   render() {
-    const cellsDom = Array.from(this.boardEl.children)
-  
+    const cellsDom = Array.from(this.boardEl.querySelectorAll('.cell'))
+    
     for (let i = 0; i < cellsDom.length; i++) {
       const value = this.cells[i]
       const cell = cellsDom[i]
@@ -76,15 +77,23 @@ export default class Game {
   }
 
   reset() {
+    if (this.endGameContainer.parentNode === this.boardEl) {
+      this.boardEl.removeChild(this.endGameContainer)
+      this.endGameContainer.classList.remove('endGameCont_visible')
+    }
+
+    this.undoButton.removeAttribute('disabled')
+  
     this.cells = Array(this.size * this.size).fill(0)
     this.score = 0
     this.lastState = null
-    this.addRandomTile()
-    this.addRandomTile()
+    this.isGameOver = false
+    this.mergedIndices.clear()
+    this.spawnedIndices.clear()
+    this.addRandomTile(true)
     this.render()
   }
 
-  
   undo() {
     if (!this.lastState) return
     this.cells = [...this.lastState.cells]
@@ -94,7 +103,7 @@ export default class Game {
   }
 
   move(direction) {
-    if (this.isAnimating) return
+    if (this.isAnimating || this.isGameOver) return
     const beforeCells = [...this.cells]
     const beforeScore = this.score
     let moved = false
@@ -123,10 +132,37 @@ export default class Game {
       this.addRandomTile()
       this.render()
       this.spawnedIndices.clear()
+      if (!this.canMove()) {
+        this.showEndGame()
+      }
     }, 150)
     setTimeout(() => {
       this.isAnimating = false
-    }, 100);
+    }, 200);
+  }
+
+  canMove() {
+    for (let i = 0; i < this.cells.length; i++) {
+      if (this.cells[i] === 0) return true
+    }
+  
+    for (let row = 0; row < this.size; row++) {
+      for (let col = 0; col < this.size - 1; col++) {
+        const idx = row * this.size + col
+        const rightIdx = idx + 1
+        if (this.cells[idx] === this.cells[rightIdx]) return true
+      }
+    }
+  
+    for (let row = 0; row < this.size - 1; row++) {
+      for (let col = 0; col < this.size; col++) {
+        const idx = row * this.size + col
+        const downIdx = idx + this.size
+        if (this.cells[idx] === this.cells[downIdx]) return true
+      }
+    }
+  
+    return false
   }
 
   saveLastState(snapshotCells, snapshotScore) {
@@ -214,5 +250,15 @@ export default class Game {
     return moved
   }
   
+  showEndGame() {
+    this.isGameOver = true
+    this.isAnimating = false
+    this.boardEl.append(this.endGameContainer)
+    void this.endGameContainer.offsetWidth
+    this.undoButton.setAttribute('disabled', 'true')
+    setTimeout(() => {
+      this.endGameContainer.classList.add('endGameCont_visible')
+    }, 800);
+  }  
 
 }

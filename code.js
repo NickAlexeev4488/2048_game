@@ -35,40 +35,57 @@ let main = document.createElement('section')
 main.classList.add('main')
 
 // Составляющие основной части (игра)
+let board = createDivEl(['board', 'boardBegin'])
+let scoreDiv = createDivEl('scoreDiv', '0')
+let endGameContainer = createDivEl('endGameCont')
+let game = new Game(4, board, scoreDiv, endGameContainer)
+
+
 let gameContainer = createDivEl('gameCont')
 let buttonContainer = createDivEl('btnCont')
-let scoreDiv = createDivEl('scoreDiv', '0')
-let refreshButton = Button('Заново', 'red')
-let undoButton = Button('Назад', 'red')
-let board = createDivEl(['board', 'boardBegin'])
+let refreshButton = Button('Заново', 'red', () => game.reset())
+let refreshButton2 = Button('Заново', 'red', () => game.reset())
+let undoButton = Button('Назад', 'red', () => game.undo())
+game.undoButton = undoButton
+
+let saveRecordButton = Button('Сохранить результат', 'orange')
 
 let startGame = () => {
   board.classList.remove('boardBegin')
   board.removeChild(startButton)
   board.classList.add('boardGame')
-  let game = new Game(4, board, scoreDiv)
+  game.initBoardDom()
   window.addEventListener('keydown', e => {
+    switch (e.key) {
+      case 'ArrowLeft':
+        game.move('left')
+        break;
+      case 'ArrowRight':
+        game.move('right')
+        break;
+      case 'ArrowUp':
+        game.move('up')
+        break;
+      case 'ArrowDown':
+        game.move('down')
+        break;
+    
+      default:
+        break;
+    }
     if (e.key === 'ArrowLeft') game.move('left')
     if (e.key === 'ArrowRight') game.move('right')
     if (e.key === 'ArrowUp') game.move('up')
     if (e.key === 'ArrowDown') game.move('down')
   })
 
-  refreshButton.addEventListener('click', () => {
-    game.reset()
-  })
-
-  undoButton.addEventListener('click', () => {
-    game.undo()
-  })
-
-  board.addEventListener('touchstart', e => {
+  window.addEventListener('touchstart', e => {
     const touch = e.touches[0]
     startX = touch.clientX
     startY = touch.clientY
   })
   
-  board.addEventListener('touchend', e => {
+  window.addEventListener('touchend', e => {
     const touch = e.changedTouches[0]
     const dx = touch.clientX - startX
     const dy = touch.clientY - startY
@@ -86,7 +103,7 @@ let startGame = () => {
 }
 
 let startButton = Button('Играть', 'orange', startGame)
-
+endGameContainer.append(refreshButton2, saveRecordButton)
 buttonContainer.append(refreshButton, undoButton)
 gameContainer.append(scoreDiv, buttonContainer)
 board.append(startButton)
