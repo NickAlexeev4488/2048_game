@@ -42,6 +42,9 @@ export default class Game {
       else if (value < 1000) cell.style.fontSize = '24px'
       else if (value < 10000) cell.style.fontSize = '20px'
       else cell.style.fontSize = '16px'
+
+      if (value < 20) cell.style.color = "#554e4c"
+      else cell.style.color = "#ffffff"
   
       if (this.mergedIndices.has(i)) {
         cell.classList.add('cell-merged')

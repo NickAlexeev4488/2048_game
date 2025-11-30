@@ -6,6 +6,17 @@
   --extra-orange: #ed9237;
   --dark-orange: #ed7d37;
   --red: #ed5837;
+  --extra-red: #ed3737;
+  --dark-red: #ae1616;
+  --yellow: #f0c842;
+  --extra-yellow: #f5da12;
+  --dark-yellow: #b09603;
+  --green: #aaf042;
+  --extra-green: #5ed414;
+  --dark-green: #248d09;
+  --blue: #42f0e7;
+  --extra-blue: #12c0f5;
+  --dark-blue: #033ab0;
   --gray: #aa9d90;
   --dark-gray: #554e4c;
 }
@@ -15,13 +26,22 @@
   padding: 0;
 }
 
+body{
+  overflow: hidden;
+}
+
 .hidden{
   opacity: 0;
-  display: none;
+  display: none !important;
   z-index: -1;
 }
 
 button:focus{
+  outline: none;
+  box-shadow: none;
+}
+
+input:focus{
   outline: none;
   box-shadow: none;
 }
@@ -199,6 +219,69 @@ button:focus{
   transition: opacity 0.5s ease;
 }
 
+.endGameNameInput{
+  width: 40%;
+  max-width: 250px;
+  font-size: 24px;
+  color: var(--beige);
+  background-color: var(--dark-gray);
+  border: solid 2px var(--beige);
+  border-radius: 4px;
+  padding: 4px 8px;
+}
+
+.endGameNameInput::placeholder{
+  color: var(--beige);
+}
+
+.leadersModal{
+  display: flex;
+  width: 100%;
+  height: calc(100vh - 56px);
+  min-height: 1300px;
+  flex-direction: column;
+  align-items: center;
+  padding-top: 40px;
+  background-color: var(--beige);
+  gap: 40px;
+}
+
+.leadersTitle{
+  font-size: 40px;
+  color: var(--dark-gray);
+  font-weight: bold;
+}
+
+.leadersList{
+  display: flex;
+  width: 100%;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+}
+
+.leaderRow{
+  display: flex;
+  justify-content: space-between;
+  width: 80%;
+  font-size: 24px;
+  border: solid 2px #554e4c;
+  padding: 8px 16px;
+  border-radius: 5px;
+}
+
+.leaderDate{
+  text-align: right;
+}
+
+.saveSuccessMsg {
+  margin-top: 10px;
+  font-size: 18px;
+  font-weight: 500;
+  text-align: center;
+  color: var(--orange);
+}
+
 .cell-2{
   background-color: var(--beige);
 }
@@ -228,21 +311,45 @@ button:focus{
 }
 
 .cell-256{
-  background-color: var(--dark-beige);
+  background-color: var(--extra-red);
 }
 
 .cell-512{
-  background-color: var(--dark-beige);
+  background-color: var(--dark-red);
 }
 
 .cell-1024{
-  background-color: var(--dark-beige);
+  background-color: var(--yellow);
 }
 
 .cell-2048{
-  background-color: var(--dark-beige);
+  background-color: var(--extra-yellow);
 }
 
 .cell-4096{
-  background-color: var(--dark-beige);
+  background-color: var(--dark-yellow);
+}
+
+.cell-8192{
+  background-color: var(--green);
+}
+
+.cell-16384{
+  background-color: var(--extra-green);
+}
+
+.cell-32768{
+  background-color: var(--dark-green);
+}
+
+.cell-65536{
+  background-color: var(--blue);
+}
+
+.cell-131072{
+  background-color: var(--extra-blue);
+}
+
+.cell-262144{
+  background-color: var(--dark-blue);
 }

@@ -20,9 +20,77 @@ let logo2 = createLogoEl('0', 'gray')
 let logo3 = createLogoEl('4', 'darkBeige')
 let logo4 = createLogoEl('8', 'orange')
 
+function loadLeaders() {
+  const raw = localStorage.getItem('leaders2048')
+  if (!raw) return []
+  try {
+    return JSON.parse(raw)
+  } catch {
+    return []
+  }
+}
+
+function saveLeaders(list) {
+  localStorage.setItem('leaders2048', JSON.stringify(list))
+}
+
+function renderLeaders() {
+  leadersList.innerHTML = ''
+  const leaders = loadLeaders()
+
+  leaders.slice(0, 10).forEach((item, index) => {
+    const row = createDivEl('leaderRow')
+    const pos = createDivEl('leaderPos', String(index + 1))
+    const name = createDivEl('leaderName', item.name)
+    const score = createDivEl('leaderScore', String(item.score) + ' баллов')
+    const date = createDivEl('leaderDate', item.date)
+    row.append(pos, name, score, date)
+    leadersList.append(row)
+  })
+}
+
+let saveRecord = () => {
+  if (!game.isGameOver) return
+
+  const name = nameInput.value.trim() || 'Игрок'
+  const score = game.score
+  const date = new Date().toLocaleDateString('ru-RU')
+
+  const leaders = loadLeaders()
+  leaders.push({ name, score, date })
+  leaders.sort((a, b) => b.score - a.score)
+  saveLeaders(leaders.slice(0, 10))
+
+  saveRecordButton.setAttribute('disabled', 'true')
+  saveRecordButton.classList.add('hidden')
+  nameInput.classList.add('hidden')
+
+  const successMsg = createDivEl('saveSuccessMsg', 'Результат успешно сохранён!')
+  endGameContainer.append(successMsg)
+}
+
+let openGame = () => {
+  if (!leadersModal.classList.contains('hidden')) {
+    leadersModal.classList.add('hidden')
+  }
+  if (main.classList.contains('hidden')) {
+    main.classList.remove('hidden')
+  }
+}
+
+let openLeaders = () => {
+  renderLeaders()
+  if (!main.classList.contains('hidden')) {
+    main.classList.add('hidden')
+  }
+  if (leadersModal.classList.contains('hidden')) {
+    leadersModal.classList.remove('hidden')
+  }
+}
+
 let menu = createDivEl('menu')
-let menuItem2048 = Button('Игра', 'orange')
-let menuItemLeader = Button('Лидеры', 'beige')
+let menuItem2048 = Button('Игра', 'orange', openGame)
+let menuItemLeader = Button('Лидеры', 'beige', openLeaders)
 
 // Добавляем дочерние теги header
 logo.append(logo1, logo2, logo3, logo4)
@@ -48,7 +116,10 @@ let refreshButton2 = Button('Заново', 'red', () => game.reset())
 let undoButton = Button('Назад', 'red', () => game.undo())
 game.undoButton = undoButton
 
-let saveRecordButton = Button('Сохранить результат', 'orange')
+let nameInput = document.createElement('input')
+nameInput.classList.add('endGameNameInput')
+nameInput.placeholder = 'Ваше имя'
+let saveRecordButton = Button('Сохранить результат', 'orange', saveRecord)
 
 let startGame = () => {
   board.classList.remove('boardBegin')
@@ -103,10 +174,18 @@ let startGame = () => {
 }
 
 let startButton = Button('Играть', 'orange', startGame)
-endGameContainer.append(refreshButton2, saveRecordButton)
+endGameContainer.append(refreshButton2, nameInput, saveRecordButton)
 buttonContainer.append(refreshButton, undoButton)
 gameContainer.append(scoreDiv, buttonContainer)
 board.append(startButton)
 main.append(gameContainer, board)
 
-body.append(header, main)
+// Лидеры
+let leadersModal = createDivEl(['leadersModal', 'hidden'])
+let leadersTitle = createDivEl('leadersTitle', 'Лидеры')
+let leadersList = createDivEl('leadersList')
+
+leadersModal.append(leadersTitle, leadersList)
+
+
+body.append(header, main, leadersModal)
