@@ -9,6 +9,8 @@ export default class Game {
     this.score = 0
     this.lastState = null
     this.isAnimating = false
+    this.mergedIndices = new Set()
+    this.spawnedIndices = new Set()
     this.initBoardDom()
     this.addRandomTile(true)
     this.render()
@@ -26,12 +28,27 @@ export default class Game {
 
   render() {
     const cellsDom = Array.from(this.boardEl.children)
+  
     for (let i = 0; i < cellsDom.length; i++) {
       const value = this.cells[i]
       const cell = cellsDom[i]
+  
       cell.textContent = value === 0 ? '' : String(value)
       cell.className = 'cell'
       if (value) cell.classList.add(`cell-${value}`)
+      if (value < 10) cell.style.fontSize = '40px'
+      else if (value < 100) cell.style.fontSize = '32px'
+      else if (value < 1000) cell.style.fontSize = '24px'
+      else if (value < 10000) cell.style.fontSize = '20px'
+      else cell.style.fontSize = '16px'
+  
+      if (this.mergedIndices.has(i)) {
+        cell.classList.add('cell-merged')
+      }
+  
+      if (this.spawnedIndices.has(i)) {
+        cell.classList.add('cell-new')
+      }
     }
     this.scoreEl.textContent = String(this.score)
   }
@@ -54,6 +71,7 @@ export default class Game {
       const idx = empty.splice(Math.floor(Math.random() * empty.length), 1)[0]
       const value = Math.random() < 0.6 ? 2 : 4
       this.cells[idx] = value
+      this.spawnedIndices.add(idx)
     }
   }
 
@@ -104,8 +122,11 @@ export default class Game {
     setTimeout(() => {
       this.addRandomTile()
       this.render()
+      this.spawnedIndices.clear()
+    }, 150)
+    setTimeout(() => {
       this.isAnimating = false
-    }, 300)
+    }, 100);
   }
 
   saveLastState(snapshotCells, snapshotScore) {
@@ -117,6 +138,7 @@ export default class Game {
 
   compressAndMerge(line) {
     let current = line.filter(v => v !== 0)
+    const mergedAt = []
   
     while (true) {
       let changed = false
@@ -128,6 +150,8 @@ export default class Game {
           const merged = current[i] * 2
           this.score += merged
           next.push(merged)
+          mergedAt.push(next.length - 1)
+  
           changed = true
           i += 2
         } else {
@@ -144,42 +168,51 @@ export default class Game {
       current.push(0)
     }
   
-    return current
-  }  
+    return { line: current, mergedAt }
+  }
 
   moveLine(type, reverse = false) {
+    this.mergedIndices.clear()
     let moved = false
   
     for (let i = 0; i < this.size; i++) {
-      let line = []
+      const line = []
+      const indices = []
   
       for (let j = 0; j < this.size; j++) {
-        line.push(
-          type === 'row'
-            ? this.cells[this.index(i, j)]
-            : this.cells[this.index(j, i)]
-        )
+        const idx = type === 'row' ? this.index(i, j) : this.index(j, i)
+        line.push(this.cells[idx])
+        indices.push(idx)
       }
   
-      if (reverse) line.reverse()
+      if (reverse) {
+        line.reverse()
+        indices.reverse()
+      }
   
-      const newLine = this.compressAndMerge(line)
+      const { line: newLine, mergedAt } = this.compressAndMerge(line)
   
-      if (reverse) newLine.reverse()
+      const mergedGlobal = mergedAt.map(pos => indices[pos])
+  
+      if (reverse) {
+        newLine.reverse()
+        indices.reverse()
+        mergedGlobal.reverse()
+      }
   
       for (let j = 0; j < this.size; j++) {
-        const index = type === 'row'
-          ? this.index(i, j)
-          : this.index(j, i)
-  
-        if (this.cells[index] !== newLine[j]) {
-          this.cells[index] = newLine[j]
+        const idx = indices[j]
+        if (this.cells[idx] !== newLine[j]) {
           moved = true
+          this.cells[idx] = newLine[j]
         }
       }
+  
+      mergedGlobal.forEach(idx => this.mergedIndices.add(idx))
     }
   
     return moved
   }
+  
 
 }
