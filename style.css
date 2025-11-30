@@ -353,3 +353,19 @@ input:focus{
 .cell-262144{
   background-color: var(--dark-blue);
 }
+
+@media (max-width: 480px) {
+  .gameCont{
+    flex-direction: column;
+    gap: 24px;
+  }
+  
+}
+
+@media (max-width: 768px) {
+  .headerBlock{
+    display: flex;
+    justify-content: space-between;
+  }
+  
+}
