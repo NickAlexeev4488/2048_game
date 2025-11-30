@@ -86,6 +86,13 @@ export default class Game {
     }
 
     this.undoButton.removeAttribute('disabled')
+    this.saveRecordButton.removeAttribute('disabled')
+    this.saveRecordButton.classList.remove('hidden')
+    this.nameInput.classList.remove('hidden')
+    this.nameInput.value = ''
+
+    const msg = this.endGameContainer.querySelector('.saveSuccessMsg')
+    if (msg) msg.remove()
   
     this.cells = Array(this.size * this.size).fill(0)
     this.score = 0

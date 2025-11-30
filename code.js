@@ -113,13 +113,14 @@ let gameContainer = createDivEl('gameCont')
 let buttonContainer = createDivEl('btnCont')
 let refreshButton = Button('Заново', 'red', () => game.reset())
 let refreshButton2 = Button('Заново', 'red', () => game.reset())
-let undoButton = Button('Назад', 'red', () => game.undo())
-game.undoButton = undoButton
-
 let nameInput = document.createElement('input')
 nameInput.classList.add('endGameNameInput')
 nameInput.placeholder = 'Ваше имя'
 let saveRecordButton = Button('Сохранить результат', 'orange', saveRecord)
+let undoButton = Button('Назад', 'red', () => game.undo())
+game.undoButton = undoButton
+game.saveRecordButton = saveRecordButton
+game.nameInput = nameInput
 
 let startGame = () => {
   board.classList.remove('boardBegin')
